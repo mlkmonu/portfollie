@@ -271,7 +271,7 @@ function Hero() {
                     I’m Monu Kumar and I build <span className="text-gradient">Full Stack web applications for real-world use cases like payments, subscriptions, and dashboards</span> that help businesses automate operations and grow faster.
                 </h1>
                 <p className="mt-6">
-                    I specialize in building membership systems, admin dashboards, and secure payment integrations as a Full Stack Web Developer.
+                    I work across frontend and backend development, building responsive web interfaces, database-driven applications, REST API integrations, admin dashboards, and secure payment solutions.
 
                     Helping startups and businesses turn ideas into real, scalable web applications.
                 </p>
@@ -379,20 +379,20 @@ function About() {
         <Section id="about" eyebrow="About" title="A Full Stack Web Developer passionate about creating secure, scalable web applications.">
             <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
                 <p className="text-base leading-8 text-slate-600 dark:text-slate-300">
-                    I’m a Full Stack Web Developer focused on building real-world applications that solve business problems.
+                    I’m a Full Stack Web Developer focused on creating complete web solutions, from responsive frontend interfaces to backend logic and database integration.
 
-                    I have experience working on membership systems, payment platforms, and admin dashboards.
-                    My main focus is full-stack development, secure systems, and scalable architecture.
+                    I have experience working on membership systems, payment platforms, admin dashboards, API integrations, and content-managed websites.
+                    My focus is writing clean code, building secure applications, and delivering practical solutions for real business needs.
 
-                    I specialize in:
-                    • Full-stack web development
-                    • Payment gateway integration
-                    • Database design & optimization
+                    I work on:
+                    • Frontend and backend web development
+                    • REST API and payment gateway integration
+                    • Database design and optimization
 
-                    I continuously improve by building real projects and solving practical challenges.
+                    I continuously improve my skills by building real projects and solving practical development challenges.
                 </p>
                 <div className="grid gap-4 sm:grid-cols-2">
-                    <MiniCard title="Backend Expertise" text="Laravel framework, PHP development, database design, API creation." />
+                    <MiniCard title="Backend Expertise" text="PHP, Laravel, backend logic, database design, and REST API development." />
                     <MiniCard title="Frontend Skills" text="HTML5, CSS3, JavaScript, jQuery, AJAX, responsive design." />
                     <MiniCard title="CMS & Tools" text="WordPress development, Elementor, payment gateways integration." />
                     <MiniCard title="Security & Performance" text="Laravel Sanctum, secure coding practices, optimized queries." />
