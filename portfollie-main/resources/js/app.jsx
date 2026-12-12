@@ -56,36 +56,14 @@ const skills = [
 
 const projects = [
     {
-        title: 'Deepringer Membership Platform',
-        description:
-            'Worked on a Laravel-based membership system with Stripe recurring payments. Implemented role-based access control, subscription lifecycle (active, expired, cancelled) and user management features.',
-        result:
-            'Reduced manual subscription handling and improved automation of user access flow.',
-        stack: ['Laravel', 'PHP', 'MySQL', 'Stripe', 'JavaScript'],
-        live: 'https://team20.in/deepringer',
-        source: '',
-    },
-
-    {
         title: 'RSKF Donation Platform',
         description:
-            'Worked on a donation system with cart functionality, secure checkout flow, and admin dashboard for tracking donations and managing transactions.',
+            'Developed the donation platform end to end, handling both frontend and backend implementation. Built the donation cart and secure checkout experience, and integrated Stripe to support both one-time donations and recurring payments.',
         result:
-            'Improved donation tracking system and streamlined payment process for end users.',
-        stack: ['Laravel', 'Bootstrap', 'JavaScript', 'MySQL'],
-        live: 'https://team20.in/RSKFDonation/',
+            'Delivered a complete donation workflow with flexible payment options and a streamlined experience for donors.',
+        stack: ['Laravel', 'PHP', 'MySQL', 'Stripe', 'JavaScript', 'Bootstrap'],
+        live: 'https://www.radheshamka.com/',
         source: '',
-    },
-
-    {
-        title: 'Hotel Management System',
-        description:
-            'Built a hotel listing platform with subscription-based posting system. Implemented payment integration for premium listings and user posting restrictions after free usage.',
-        result:
-            'Added monetization system and automated control over listing access based on subscription.',
-        stack: ['Laravel', 'PHP', 'MySQL', 'Payment Gateway', 'JavaScript'],
-        live: 'https://github.com/mlkmonu/hotelmanegment.git',
-        source: 'https://github.com/mlkmonu/hotelmanegment.git',
     },
 
     {
@@ -99,7 +77,6 @@ const projects = [
         source: '',
     },
 ];
-
 
 
 const experience = [
