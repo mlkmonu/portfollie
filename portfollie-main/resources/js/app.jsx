@@ -135,8 +135,8 @@ const experience = [
 
 
 const contactLinks = [
-    { label: 'Email', value: 'hello@laraveldev.dev', href: 'mailto:hello@laraveldev.dev' },
-    { label: 'GitHub', value: 'github.com/laraveldev', href: 'https://github.com/laraveldev' },
+    { label: 'Email', value: 'monumlk01@gmail.com', href: 'mailto:monumlk01@gmail.com' },
+    { label: 'GitHub', value: 'github.com/mlkmonu', href: 'https://github.com/mlkmonu' },
     { label: 'LinkedIn', value: 'linkedin.com/in/laraveldev', href: 'https://linkedin.com/in/laraveldev' },
 ];
 
@@ -606,20 +606,39 @@ function Contact() {
 
         if (isSubmitting) return;
 
+        const trimmedName = name.trim();
+        const trimmedEmail = email.trim();
+        const trimmedProjectType = projectType.trim();
+        const trimmedMessage = message.trim();
+
+        if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+            setSubmitStatus({
+                type: 'error',
+                text: 'Please fill in your name, email, and message.'
+            });
+            return;
+        }
+
         setIsSubmitting(true);
         setSubmitStatus({ type: '', text: '' });
 
         try {
             await emailjs.send(
-                'service_m0qhxkh',          // ✅ Service ID
-                'template_2d6v40o',         // ✅ Template ID
+                'service_m0qhxkh',
+                'template_2d6v40o',
                 {
-                    from_name: name,
-                    from_email: email,
-                    project_type: projectType,
-                    message: message,
+                    to_email: 'monumlk01@gmail.com',
+                    from_name: trimmedName,
+                    name: trimmedName,
+                    from_email: trimmedEmail,
+                    email: trimmedEmail,
+                    reply_to: trimmedEmail,
+                    project_type: trimmedProjectType || 'Not specified',
+                    message: trimmedMessage,
                 },
-                '1tKSEyTlCVLVjkF_E'         // ✅ Public Key
+                {
+                    publicKey: '1tKSEyTlCVLVjkF_E',
+                }
             );
 
             setSubmitStatus({
@@ -633,11 +652,11 @@ function Contact() {
             setMessage('');
 
         } catch (error) {
-            console.log(error);
+            console.error('EmailJS submission failed:', error);
 
             setSubmitStatus({
                 type: 'error',
-                text: 'Failed to send message. Please try again.'
+                text: 'Unable to send automatically. Please email monumlk01@gmail.com directly.'
             });
 
         } finally {
