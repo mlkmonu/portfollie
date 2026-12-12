@@ -91,7 +91,7 @@ const projects = [
         result:
             'Created a visually consistent and easy-to-browse pharmaceutical showcase that presents Linco Healthcare’s product range, PCD franchise services, manufacturing capabilities, and business offerings in a structured, engaging format.',
         stack: ['WordPress', 'PHP', 'Elementor', 'HTML5', 'CSS3', 'Photoshop'],
-        image: 'https://image.thum.io/get/width/1200/crop/630/noanimate/https://lincohealthcare.com/',
+        image: '/images/linco-healthcare-preview.avif',
         live: 'https://lincohealthcare.com/',
         source: '',
     },
