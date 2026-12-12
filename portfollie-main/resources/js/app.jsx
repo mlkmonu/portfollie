@@ -58,9 +58,9 @@ const projects = [
     {
         title: 'RSKF Donation Platform',
         description:
-            'Developed the donation platform end to end, handling both frontend and backend implementation. Built the donation cart and secure checkout experience, and integrated Stripe to support both one-time donations and recurring payments.',
+            'Developed a complete full-stack donation platform using Laravel and React-style frontend integration. Designed a responsive donation experience with cart functionality, secure checkout, recurring and one-time Stripe payment options, transaction management, and a dedicated admin dashboard for monitoring donations and users.',
         result:
-            'Delivered a complete donation workflow with flexible payment options and a streamlined experience for donors.',
+            'Streamlined the complete donation lifecycle, enabled secure recurring and one-time payments, and helped administrators track transactions and manage donation records efficiently.',
         stack: ['Laravel', 'PHP', 'MySQL', 'Stripe', 'JavaScript', 'Bootstrap'],
         live: 'https://www.radheshamka.com/',
         source: '',
@@ -77,6 +77,7 @@ const projects = [
         source: '',
     },
 ];
+
 
 
 const experience = [
