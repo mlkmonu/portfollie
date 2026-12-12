@@ -56,6 +56,17 @@ const skills = [
 
 const projects = [
     {
+        title: 'Mission Laboratories Website',
+        description:
+            'Designed and developed a complete pharmaceutical and PCD franchise website from a Figma design, translating the layout into a responsive and professional user interface. Built the backend with Core PHP and managed product listings, pharmaceutical categories, franchise inquiries, contact requests, catalogue downloads, and dynamic content through MySQL.',
+        result:
+            'Delivered a polished, fully manageable business website that presents 500+ quality products, PCD franchise opportunities, and enquiry workflows while making product and business information easy for visitors and administrators to manage.',
+        stack: ['Core PHP', 'MySQL', 'HTML5', 'CSS3', 'JavaScript', 'Bootstrap'],
+        live: 'https://www.missionlaboratories.co.in/updated_site/',
+        source: '',
+    },
+
+    {
         title: 'RSKF Donation Platform',
         description:
             'Developed a complete full-stack donation platform using Laravel and React-style frontend integration. Designed a responsive donation experience with cart functionality, secure checkout, recurring and one-time Stripe payment options, transaction management, and a dedicated admin dashboard for monitoring donations and users.',
