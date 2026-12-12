@@ -31,8 +31,8 @@ const navigation = [
 
 
 const stats = [
-    { value: '1+', label: 'Years of Full Stack Web Development experience' },
-    { value: '5+', label: 'Real-world projects built & deployed' },
+    { value: '2+', label: 'Years of Full Stack Web Development experience' },
+    { value: '10+', label: 'Real-world projects built & deployed' },
     { value: '100%', label: 'Focus on practical & scalable solutions' },
 ];
 
@@ -96,6 +96,17 @@ const projects = [
             'Created a visually consistent and easy-to-browse pharmaceutical showcase that presents Linco Healthcare’s product range, PCD franchise services, manufacturing capabilities, and business offerings in a structured, engaging format.',
         stack: ['WordPress', 'PHP', 'Elementor', 'HTML5', 'CSS3', 'Photoshop'],
         live: 'https://lincohealthcare.com/',
+        source: '',
+    },
+
+    {
+        title: 'Mitokaya Life Sciences Website',
+        description:
+            'Developed a professional WordPress website for a pharmaceutical and nutraceutical company with a custom-designed layout and visually structured product catalogue. Designed product cards and category sections, and created an organized product browsing experience for tablets, capsules, syrups, injections, Ayurvedic formulations, and PCD pharma franchise offerings.',
+        result:
+            'Delivered a clean, responsive, and easy-to-navigate pharmaceutical website that presents products, franchise opportunities, company information, ratings, and enquiry options in a consistent and engaging format.',
+        stack: ['WordPress', 'PHP', 'Elementor', 'HTML5', 'CSS3', 'JavaScript'],
+        live: 'https://www.mitokayalifesciences.com/',
         source: '',
     },
 
