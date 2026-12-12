@@ -165,6 +165,31 @@ function App() {
 
     const yearLabel = useMemo(() => new Date().getFullYear(), []);
 
+    useEffect(() => {
+        const notificationKey = 'portfolio-visit-notified';
+
+        if (window.sessionStorage.getItem(notificationKey)) return;
+
+        window.sessionStorage.setItem(notificationKey, 'true');
+
+        fetch('/api/visit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+            },
+            body: JSON.stringify({
+                page: window.location.href,
+                referrer: document.referrer || 'Direct visit',
+                language: navigator.language || 'Unknown',
+                screen: `${window.screen?.width || '?'}x${window.screen?.height || '?'}`,
+                userAgent: navigator.userAgent || 'Unknown',
+            }),
+        }).catch(() => {
+            // Notifications must never affect the visitor experience.
+        });
+    }, []);
+
     return (
         <div className="relative overflow-x-hidden">
             <BackgroundGlow />
