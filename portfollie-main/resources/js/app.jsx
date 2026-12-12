@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import profileImg from '../../src/assets/monumlk.jpg';
 const profileImage = profileImg;
@@ -324,6 +324,9 @@ function Hero() {
                                 alt="Developer workspace demo"
                                 className="h-64 w-full object-cover object-center sm:h-72"
                                 onError={() => setImageReady(false)}
+                                loading="lazy"
+                                decoding="async"
+                                fetchPriority="low"
                             />
                         ) : (
                             <div className="flex h-64 w-full flex-col justify-between bg-[linear-gradient(135deg,#0f172a,#173db8,#18a0ae)] p-6 text-white sm:h-72">
@@ -472,13 +475,51 @@ function Skills() {
 
 
 function Projects() {
+    const sliderRef = useRef(null);
+
+    const scrollProjects = (direction) => {
+        const slider = sliderRef.current;
+        if (!slider) return;
+
+        slider.scrollBy({
+            left: direction * Math.max(slider.clientWidth * 0.78, 280),
+            behavior: 'smooth',
+        });
+    };
+
     return (
         <Section
             id="projects"
             eyebrow="Projects"
             title="Real-world full-stack web applications focused on solving business problems."
         >
-            <div className="grid gap-5 lg:grid-cols-2">
+            <div className="mb-4 flex justify-end gap-2">
+                <button
+                    type="button"
+                    onClick={() => scrollProjects(-1)}
+                    aria-label="Previous project"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-300/80 bg-white/80 text-slate-700 shadow-sm transition hover:border-brand-400 hover:text-brand-600 dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-200"
+                >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="m15 18-6-6 6-6" />
+                    </svg>
+                </button>
+                <button
+                    type="button"
+                    onClick={() => scrollProjects(1)}
+                    aria-label="Next project"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-slate-950 text-white shadow-sm transition hover:bg-brand-600 dark:bg-white dark:text-slate-950 dark:hover:bg-brand-200"
+                >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="m9 18 6-6-6-6" />
+                    </svg>
+                </button>
+            </div>
+
+            <div
+                ref={sliderRef}
+                className="flex gap-5 overflow-x-auto scroll-smooth pb-5 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
                 {projects.map((project, index) => (
                     <motion.article
                         key={project.title}
@@ -486,9 +527,8 @@ function Projects() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.2 }}
                         transition={{ duration: 0.5, delay: index * 0.06 }}
-                        className="section-card group rounded-[1.75rem] p-6"
+                        className="section-card group min-w-[88%] snap-start rounded-[1.75rem] p-5 sm:min-w-[68%] sm:p-6 lg:min-w-[48%] xl:min-w-[38%]"
                     >
-                        {/* Header */}
                         <div className="flex items-start justify-between gap-4">
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
@@ -499,19 +539,17 @@ function Projects() {
                                 </h3>
                             </div>
 
-                            <div className="rounded-full border border-slate-300/80 px-3 py-1 text-xs font-medium text-slate-600 transition group-hover:border-brand-400 group-hover:text-brand-600 dark:border-slate-700 dark:text-slate-300 dark:group-hover:border-brand-400 dark:group-hover:text-brand-300">
+                            <div className="shrink-0 rounded-full border border-slate-300/80 px-3 py-1 text-xs font-medium text-slate-600 transition group-hover:border-brand-400 group-hover:text-brand-600 dark:border-slate-700 dark:text-slate-300 dark:group-hover:border-brand-400 dark:group-hover:text-brand-300">
                                 Case Study
                             </div>
                         </div>
 
                         <ProjectPreview project={project} index={index} />
 
-                        {/* Description */}
-                        <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">
+                        <p className="mt-4 line-clamp-4 text-sm leading-7 text-slate-600 dark:text-slate-300">
                             {project.description}
                         </p>
 
-                        {/* Tech Stack */}
                         <div className="mt-5 flex flex-wrap gap-2">
                             {project.stack.map((item) => (
                                 <span
@@ -523,7 +561,6 @@ function Projects() {
                             ))}
                         </div>
 
-                        {/* Buttons */}
                         <div className="mt-6 flex flex-wrap gap-3">
                             <a
                                 href={project.live}
@@ -534,7 +571,6 @@ function Projects() {
                                 Live Demo
                             </a>
 
-                            {/* GitHub button only if available */}
                             {project.source && project.source !== '#' && (
                                 <a
                                     href={project.source}
