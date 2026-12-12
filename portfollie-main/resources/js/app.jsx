@@ -31,7 +31,7 @@ const navigation = [
 
 
 const stats = [
-    { value: '1+', label: 'Years of Laravel development experience' },
+    { value: '1+', label: 'Years of Full Stack Web Development experience' },
     { value: '5+', label: 'Real-world projects built & deployed' },
     { value: '100%', label: 'Focus on practical & scalable solutions' },
 ];
@@ -104,13 +104,13 @@ const projects = [
 
 const experience = [
     {
-        role: 'Laravel Developer',
+        role: 'Full Stack Web Developer',
         company: 'Wartiz Technology',
         period: '2025 - Present',
         summary:
-            'Worked on Laravel-based real-world projects including membership systems, payment integration, and admin dashboards.',
+            'Worked on full-stack real-world projects including membership systems, payment integration, and admin dashboards.',
         points: [
-            'Built and maintained full-stack Laravel applications',
+            'Built and maintained full-stack web applications',
             'Integrated Stripe & Razorpay payment gateways',
             'Developed REST APIs and backend logic',
             'Worked on database design and optimization',
@@ -254,7 +254,7 @@ function Hero() {
                             />
                         ) : (
                             <div className="h-32 w-32 rounded-full border-4 border-white bg-gradient-to-br from-brand-400 to-brand-600 shadow-lg flex items-center justify-center dark:border-slate-700">
-                                <span className="text-4xl font-bold text-white">LD</span>
+                                <span className="text-4xl font-bold text-white">MK</span>
                             </div>
                         )}
                         <div className="absolute -bottom-2 -right-2 h-8 w-8 rounded-full bg-green-500 border-4 border-white dark:border-slate-800"></div>
@@ -262,16 +262,16 @@ function Hero() {
                 </motion.div>
 
                 <div className="mb-6 inline-flex rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-xs font-semibold tracking-[0.25em] text-brand-700 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-200">
-                    Monu Kumar | Laravel Developer
+                    Monu Kumar | Full Stack Web Developer
                 </div>
                 <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                    Open to Freelance • Available for Laravel Projects
+                    Open to Freelance • Available for Web Development Projects
                 </p>
                 <h1 className="display-font">
-                    I’m Monu Kumar and I build <span className="text-gradient">Laravel applications for real-world use cases like payments, subscriptions, and dashboards</span> that help businesses automate operations and grow faster.
+                    I’m Monu Kumar and I build <span className="text-gradient">Full Stack web applications for real-world use cases like payments, subscriptions, and dashboards</span> that help businesses automate operations and grow faster.
                 </h1>
                 <p className="mt-6">
-                    I specialize in building membership systems, admin dashboards, and secure payment integrations using Laravel.
+                    I specialize in building membership systems, admin dashboards, and secure payment integrations as a Full Stack Web Developer.
 
                     Helping startups and businesses turn ideas into real, scalable web applications.
                 </p>
@@ -376,16 +376,16 @@ function Hero() {
 
 function About() {
     return (
-        <Section id="about" eyebrow="About" title="A Laravel developer passionate about creating secure, scalable web applications.">
+        <Section id="about" eyebrow="About" title="A Full Stack Web Developer passionate about creating secure, scalable web applications.">
             <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
                 <p className="text-base leading-8 text-slate-600 dark:text-slate-300">
-                    I’m a Laravel developer focused on building real-world applications that solve business problems.
+                    I’m a Full Stack Web Developer focused on building real-world applications that solve business problems.
 
                     I have experience working on membership systems, payment platforms, and admin dashboards.
-                    My main focus is backend development, secure systems, and scalable architecture.
+                    My main focus is full-stack development, secure systems, and scalable architecture.
 
                     I specialize in:
-                    • Laravel backend development
+                    • Full-stack web development
                     • Payment gateway integration
                     • Database design & optimization
 
@@ -410,7 +410,7 @@ function Services() {
             title="What I can help you build"
         >
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                <MiniCard title="Custom Laravel Development" text="Full-stack web applications built for your business needs." />
+                <MiniCard title="Custom Full Stack Development" text="Full-stack web applications built for your business needs." />
                 <MiniCard title="Payment Integration" text="Stripe, Razorpay, subscriptions, secure checkout systems." />
                 <MiniCard title="Admin Dashboards" text="Manage users, data, and operations with clean dashboards." />
                 <MiniCard title="API Development" text="REST APIs for mobile apps and integrations." />
@@ -466,7 +466,7 @@ function Projects() {
         <Section
             id="projects"
             eyebrow="Projects"
-            title="Real-world Laravel applications focused on solving business problems."
+            title="Real-world full-stack web applications focused on solving business problems."
         >
             <div className="grid gap-5 lg:grid-cols-2">
                 {projects.map((project, index) => (
@@ -543,7 +543,7 @@ function Projects() {
 
 function Experience() {
     return (
-        <Section id="experience" eyebrow="Experience" title="One year of hands-on Laravel development and full-stack project experience.">
+        <Section id="experience" eyebrow="Experience" title="One year of hands-on full-stack web development and project experience.">
             <div className="grid gap-5">
                 {experience.map((item, index) => (
                     <motion.article
@@ -634,7 +634,7 @@ function Contact() {
     };
 
     return (
-        <Section id="contact" eyebrow="Contact" title="Ready to discuss your next Laravel project.">
+        <Section id="contact" eyebrow="Contact" title="Ready to discuss your next web development project.">
             <div className="section-card rounded-[1.75rem] p-6">
 
                 <form className="grid gap-4" onSubmit={handleSubmit}>
