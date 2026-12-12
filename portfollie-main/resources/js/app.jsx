@@ -87,6 +87,18 @@ const projects = [
         live: 'https://hospicetalk.com/',
         source: '',
     },
+
+    {
+        title: 'Linco Healthcare Website',
+        description:
+            'Developed a professional pharmaceutical website in WordPress with a custom-designed, responsive interface. Created and organized product content for tablets and capsules, designed modern product cards and layouts, and enhanced product presentation using images edited and prepared in Photoshop.',
+        result:
+            'Created a visually consistent and easy-to-browse pharmaceutical showcase that presents Linco Healthcare’s product range, PCD franchise services, manufacturing capabilities, and business offerings in a structured, engaging format.',
+        stack: ['WordPress', 'PHP', 'Elementor', 'HTML5', 'CSS3', 'Photoshop'],
+        live: 'https://lincohealthcare.com/',
+        source: '',
+    },
+
 ];
 
 
