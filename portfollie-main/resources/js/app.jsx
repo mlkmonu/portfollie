@@ -1,0 +1,813 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import profileImg from "../../src/assets/monumlk.jpg";
+const profileImage = profileImg;
+// import { AnimatePresence, eachAxis, motion } from 'framer-motion';
+import emailjs from '@emailjs/browser';
+import { AnimatePresence, motion } from 'framer-motion';
+// import axios from 'axios';
+import '../css/app.css';
+
+
+const navigation = [
+    { label: 'About', href: '#about' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Experience', href: '#experience' },
+    { label: 'Contact', href: '#contact' },
+];
+
+
+
+// EmailJS (BEST for React without backend)
+// ======================= UPDATED CONTENT =======================
+// https://portfollie.vercel.app/
+
+
+
+// ======================= UPDATED CONTENT  =======================
+
+
+
+
+const stats = [
+    { value: '1+', label: 'Years of Laravel development experience' },
+    { value: '5+', label: 'Real-world projects built & deployed' },
+    { value: '100%', label: 'Focus on practical & scalable solutions' },
+];
+
+
+
+const skills = [
+    { name: 'Laravel', level: 75, detail: 'MVC architecture, authentication, REST APIs, real-world apps' },
+    { name: 'PHP', level: 70, detail: 'Core PHP, OOP, backend logic' },
+    { name: 'MySQL', level: 70, detail: 'Database design, relationships, queries' },
+    { name: 'HTML5', level: 90, detail: 'Semantic structure, forms' },
+    { name: 'CSS3', level: 85, detail: 'Responsive design, layouts' },
+    { name: 'JavaScript', level: 70, detail: 'DOM, AJAX, interactivity' },
+    { name: 'jQuery', level: 65, detail: 'Event handling, AJAX' },
+    { name: 'WordPress', level: 70, detail: 'Themes, Elementor' },
+    { name: 'API Integration', level: 75, detail: 'REST APIs, third-party' },
+    { name: 'Payment Integration', level: 80, detail: 'Stripe, Razorpay' },
+];
+
+
+
+
+const projects = [
+    {
+        title: 'Deepringer Membership Platform',
+        description:
+            'Worked on a Laravel-based membership system with Stripe recurring payments. Implemented role-based access control, subscription lifecycle (active, expired, cancelled) and user management features.',
+        result:
+            'Reduced manual subscription handling and improved automation of user access flow.',
+        stack: ['Laravel', 'PHP', 'MySQL', 'Stripe', 'JavaScript'],
+        live: 'https://team20.in/deepringer',
+        source: '',
+    },
+
+    {
+        title: 'RSKF Donation Platform',
+        description:
+            'Worked on a donation system with cart functionality, secure checkout flow, and admin dashboard for tracking donations and managing transactions.',
+        result:
+            'Improved donation tracking system and streamlined payment process for end users.',
+        stack: ['Laravel', 'Bootstrap', 'JavaScript', 'MySQL'],
+        live: 'https://team20.in/RSKFDonation/',
+        source: '',
+    },
+
+    {
+        title: 'Hotel Management System',
+        description:
+            'Built a hotel listing platform with subscription-based posting system. Implemented payment integration for premium listings and user posting restrictions after free usage.',
+        result:
+            'Added monetization system and automated control over listing access based on subscription.',
+        stack: ['Laravel', 'PHP', 'MySQL', 'Payment Gateway', 'JavaScript'],
+        live: 'https://github.com/mlkmonu/hotelmanegment.git',
+        source: 'https://github.com/mlkmonu/hotelmanegment.git',
+    },
+
+    {
+        title: 'HospiceTalk (QA & Testing)',
+        description:
+            'Performed manual QA testing, identified UI/UX issues, and provided improvement suggestions for a live production platform.',
+        result:
+            'Helped improve UI stability and reduced usability issues reported in production.',
+        stack: ['Manual Testing', 'UI QA'],
+        live: 'https://hospicetalk.com/',
+        source: '',
+    },
+];
+
+
+
+const experience = [
+    {
+        role: 'Laravel Developer',
+        company: 'Wartiz Technology',
+        period: '2025 - Present',
+        summary:
+            'Worked on Laravel-based real-world projects including membership systems, payment integration, and admin dashboards.',
+        points: [
+            'Built and maintained full-stack Laravel applications',
+            'Integrated Stripe & Razorpay payment gateways',
+            'Developed REST APIs and backend logic',
+            'Worked on database design and optimization',
+            'Collaborated with team for production-ready features',
+        ],
+    },
+];
+
+
+
+
+const contactLinks = [
+    { label: 'Email', value: 'hello@laraveldev.dev', href: 'mailto:hello@laraveldev.dev' },
+    { label: 'GitHub', value: 'github.com/laraveldev', href: 'https://github.com/laraveldev' },
+    { label: 'LinkedIn', value: 'linkedin.com/in/laraveldev', href: 'https://linkedin.com/in/laraveldev' },
+];
+
+
+
+
+const heroImage =
+    'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80';
+
+
+
+
+function App() {
+    const [theme, setTheme] = useState(() => {
+        const stored = window.localStorage.getItem('portfolio-theme');
+        if (stored === 'light' || stored === 'dark') {
+            return stored;
+        }
+
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    });
+
+    useEffect(() => {
+        document.body.classList.toggle('dark', theme === 'dark');
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        window.localStorage.setItem('portfolio-theme', theme);
+    }, [theme]);
+
+    const yearLabel = useMemo(() => new Date().getFullYear(), []);
+
+    return (
+        <div className="relative overflow-x-hidden">
+            <BackgroundGlow />
+            <Header theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
+            <main className="container-shell relative z-10 pb-16 pt-12 sm:pb-24 sm:pt-16">
+                <Hero />
+                <About />
+                <Skills />
+                <Projects />
+                <Experience />
+                <Contact />
+            </main>
+            <Footer year={yearLabel} />
+        </div>
+    );
+}
+
+function Header({ theme, onToggleTheme }) {
+    return (
+        <motion.header
+            initial={{ opacity: 0, y: -18 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="sticky top-0 z-30 px-3 pt-3 sm:px-5"
+        >
+            <div className="container-shell section-card rounded-full px-4 py-3">
+                <div className="flex items-center justify-between gap-4">
+                    <a
+                        href="#hero"
+                        className="text-lg font-semibold tracking-wide text-slate-800 dark:text-white hover:text-brand-500 transition"
+                    >
+                        Monu Kumar
+                    </a>
+
+                    <nav className="hidden items-center gap-6 md:flex">
+                        {navigation.map((item) => (
+                            <a
+                                key={item.href}
+                                href={item.href}
+                                className="text-sm font-medium text-slate-600 transition hover:text-brand-500 dark:text-slate-300 dark:hover:text-brand-300"
+                            >
+                                {item.label}
+                            </a>
+                        ))}
+                    </nav>
+
+                   <button
+    type="button"
+    onClick={onToggleTheme}
+    className="inline-flex items-center justify-center rounded-full p-2 border border-slate-300/70 bg-white/70 hover:scale-105 transition dark:border-slate-700 dark:bg-slate-900/60"
+>
+    {theme === 'dark' ? (
+        // ☀️ Sun icon (light mode)
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 7.05 5.636 5.636m12.728 0-1.414 1.414M7.05 16.95l-1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z" />
+        </svg>
+    ) : (
+        // 🌙 Moon icon (dark mode)
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-slate-700 dark:text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 0111.21 3c0-.34.02-.67.05-1A7 7 0 1019 20.95c-.33.03-.66.05-1 .05a9 9 0 003-8.21z" />
+        </svg>
+    )}
+</button>
+                </div>
+            </div>
+        </motion.header>
+    );
+}
+
+
+function Hero() {
+    const [imageReady, setImageReady] = useState(true);
+    const [profileImageReady, setProfileImageReady] = useState(true);
+
+    return (
+        <section id="hero" className="grid gap-6 pt-6 lg:grid-cols-[1.12fr_0.88fr] lg:items-start lg:pt-8">
+            <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="section-card relative z-10 rounded-[2rem] p-6 sm:p-8 lg:p-12"
+            >
+                {/* Profile Photo */}
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, delay: 0.2 }}
+                    className="mb-6 flex justify-center lg:justify-start"
+                >
+                    <div className="relative">
+                        {profileImageReady ? (
+                            <img
+                                src={profileImage}
+                                alt="Profile Photo"
+                                className="h-40 w-40 rounded-full border-4 border-white shadow-lg object-cover dark:border-slate-700"
+                                onError={() => setProfileImageReady(false)}
+                            />
+                        ) : (
+                            <div className="h-32 w-32 rounded-full border-4 border-white bg-gradient-to-br from-brand-400 to-brand-600 shadow-lg flex items-center justify-center dark:border-slate-700">
+                                <span className="text-4xl font-bold text-white">LD</span>
+                            </div>
+                        )}
+                        <div className="absolute -bottom-2 -right-2 h-8 w-8 rounded-full bg-green-500 border-4 border-white dark:border-slate-800"></div>
+                    </div>
+                </motion.div>
+
+                <div className="mb-6 inline-flex rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-xs font-semibold tracking-[0.25em] text-brand-700 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-200">
+                    Monu Kumar | Laravel Developer
+                </div>
+                <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                    Open to Freelance • Available for Laravel Projects
+                </p>
+                <h1 className="display-font">
+                    I’m Monu Kumar and I build <span className="text-gradient">Laravel applications for real-world use cases like payments, subscriptions, and dashboards</span> that help businesses automate operations and grow faster.
+                </h1>
+                <p className="mt-6">
+                    I specialize in building membership systems, admin dashboards, and secure payment integrations using Laravel.
+
+                    Helping startups and businesses turn ideas into real, scalable web applications.
+                </p>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+
+                    <a
+                        href="/resume.pdf"
+                        download
+                        className="inline-flex items-center justify-center rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-700"
+                    >
+                        Download Resume
+                    </a>
+
+                    <a
+                        href="#projects"
+                        className="inline-flex items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-600 dark:bg-white dark:text-slate-950 dark:hover:bg-brand-200"
+                    >
+                        View Projects
+                    </a>
+                    <a
+                        href="#contact"
+                        className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white/80 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-brand-400 hover:text-brand-600 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100 dark:hover:border-brand-400 dark:hover:text-brand-300"
+                    >
+                        Hire Me
+                    </a>
+                </div>
+            </motion.div>
+
+            <motion.div
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.65, delay: 0.1 }}
+                className="section-card rounded-[2rem] p-5 sm:p-6"
+            >
+                <div className="rounded-[1.5rem] border border-white/40 bg-[linear-gradient(135deg,rgba(29,99,242,0.16),rgba(124,224,211,0.22),rgba(255,255,255,0.58))] p-4 sm:p-5 dark:border-slate-700/60 dark:bg-[linear-gradient(135deg,rgba(29,99,242,0.18),rgba(124,224,211,0.16),rgba(12,18,34,0.72))]">
+                    <div className="overflow-hidden rounded-[1.35rem] border border-white/50 bg-slate-100 dark:border-slate-700/70 dark:bg-slate-900">
+                        {imageReady ? (
+                            <img
+                                src={heroImage}
+                                alt="Developer workspace demo"
+                                className="h-64 w-full object-cover object-center sm:h-72"
+                                onError={() => setImageReady(false)}
+                            />
+                        ) : (
+                            <div className="flex h-64 w-full flex-col justify-between bg-[linear-gradient(135deg,#0f172a,#173db8,#18a0ae)] p-6 text-white sm:h-72">
+                                <div>
+                                    <p className="text-xs font-semibold uppercase tracking-[0.26em] text-white/70">Demo Preview</p>
+                                    <h3 className="display-font mt-3 max-w-xs text-2xl font-semibold leading-tight">
+                                        Developer workspace showcase without any blank image area.
+                                    </h3>
+                                </div>
+                                <div className="grid gap-3 sm:grid-cols-2">
+                                    <div className="rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur">
+                                        <p className="text-xs uppercase tracking-[0.2em] text-white/70">Stack</p>
+                                        <p className="mt-2 text-sm font-medium">React, HTML, Tailwind, JavaScript</p>
+                                    </div>
+                                    <div className="rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur">
+                                        <p className="text-xs uppercase tracking-[0.2em] text-white/70">Focus</p>
+                                        <p className="mt-2 text-sm font-medium">Clean UI, fast pages, clear structure</p>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="mt-5 flex items-center gap-3">
+                        <div className="flex gap-2" aria-hidden="true">
+                            <span className="h-3 w-3 rounded-full bg-rose-400" />
+                            <span className="h-3 w-3 rounded-full bg-amber-400" />
+                            <span className="h-3 w-3 rounded-full bg-emerald-400" />
+                        </div>
+                        <p className="text-xs font-medium uppercase     tracking-[0.22em] text-slate-500 dark:text-slate-300">
+                            Current Focus
+                        </p>
+                    </div>
+
+                    <div className="mt-5 space-y-4">
+                        {stats.map((stat, index) => (
+                            <motion.div
+                                key={stat.label}
+                                initial={{ opacity: 0, x: 18 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: 0.16 + index * 0.1 }}
+                                className="rounded-[1.25rem] border border-white/60 bg-white/70 p-4 dark:border-slate-700/70 dark:bg-slate-950/50"
+                            >
+                                <div className="display-font text-3xl font-bold text-slate-900 dark:text-white">{stat.value}</div>
+                                <div className="mt-1 text-sm text-slate-600 dark:text-slate-300">{stat.label}</div>
+                            </motion.div>
+                        ))}
+                    </div>
+                    <div className="mt-6 grid grid-cols-2 gap-3 text-sm text-slate-600 dark:text-slate-300">
+                        <p>✔ Fast delivery</p>
+                        <p>✔ Clean & scalable code</p>
+                        <p>✔ Real-world project experience</p>
+                        <p>✔ Payment integration expert</p>
+                    </div>
+                </div>
+            </motion.div>
+        </section>
+    );
+}
+
+function About() {
+    return (
+        <Section id="about" eyebrow="About" title="A Laravel developer passionate about creating secure, scalable web applications.">
+            <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+                <p className="text-base leading-8 text-slate-600 dark:text-slate-300">
+                    I’m a Laravel developer focused on building real-world applications that solve business problems.
+
+                    I have experience working on membership systems, payment platforms, and admin dashboards.
+                    My main focus is backend development, secure systems, and scalable architecture.
+
+                    I specialize in:
+                    • Laravel backend development
+                    • Payment gateway integration
+                    • Database design & optimization
+
+                    I continuously improve by building real projects and solving practical challenges.
+                </p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                    <MiniCard title="Backend Expertise" text="Laravel framework, PHP development, database design, API creation." />
+                    <MiniCard title="Frontend Skills" text="HTML5, CSS3, JavaScript, jQuery, AJAX, responsive design." />
+                    <MiniCard title="CMS & Tools" text="WordPress development, Elementor, payment gateways integration." />
+                    <MiniCard title="Security & Performance" text="Laravel Sanctum, secure coding practices, optimized queries." />
+                </div>
+            </div>
+        </Section>
+    );
+}
+
+function Services() {
+    return (
+        <Section
+            id="services"
+            eyebrow="Services"
+            title="What I can help you build"
+        >
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <MiniCard title="Custom Laravel Development" text="Full-stack web applications built for your business needs." />
+                <MiniCard title="Payment Integration" text="Stripe, Razorpay, subscriptions, secure checkout systems." />
+                <MiniCard title="Admin Dashboards" text="Manage users, data, and operations with clean dashboards." />
+                <MiniCard title="API Development" text="REST APIs for mobile apps and integrations." />
+                <MiniCard title="Bug Fixing" text="Fix issues and improve performance of existing apps." />
+                <MiniCard title="Database Optimization" text="Efficient queries and scalable database design." />
+            </div>
+        </Section>
+    );
+}
+
+
+function Skills() {
+    return (
+        <Section id="skills" eyebrow="Skills" title="Full-stack development expertise from frontend to backend technologies.">
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                {skills.map((skill, index) => (
+                    <motion.article
+                        key={skill.name}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.25 }}
+                        transition={{ duration: 0.45, delay: index * 0.05 }}
+                        className="section-card rounded-[1.5rem] p-5"
+                    >
+                        <div className="flex items-center justify-between">
+                            <h3 className="display-font text-xl font-semibold text-slate-900 dark:text-white">{skill.name}</h3>
+                            <span className="text-sm font-semibold text-brand-600 dark:text-brand-300">{skill.level}%</span>
+                        </div>
+                        <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{skill.detail}</p>
+                        <div className="mt-5 h-2 rounded-full bg-slate-200 dark:bg-slate-800">
+                            <motion.div
+                                initial={{ width: 0 }}
+                                whileInView={{ width: `${skill.level}%` }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.8, delay: 0.15 }}
+                                className="h-full rounded-full bg-[linear-gradient(90deg,#1d63f2,#7ce0d3)]"
+                            />
+                        </div>
+                    </motion.article>
+                ))}
+            </div>
+        </Section>
+    );
+}
+
+
+
+
+
+
+function Projects() {
+    return (
+        <Section
+            id="projects"
+            eyebrow="Projects"
+            title="Real-world Laravel applications focused on solving business problems."
+        >
+            <div className="grid gap-5 lg:grid-cols-2">
+                {projects.map((project, index) => (
+                    <motion.article
+                        key={project.title}
+                        initial={{ opacity: 0, y: 22 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{ duration: 0.5, delay: index * 0.06 }}
+                        className="section-card group rounded-[1.75rem] p-6"
+                    >
+                        {/* Header */}
+                        <div className="flex items-start justify-between gap-4">
+                            <div>
+                                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
+                                    Featured Project
+                                </p>
+                                <h3 className="display-font mt-3 text-2xl font-semibold text-slate-900 dark:text-white">
+                                    {project.title}
+                                </h3>
+                            </div>
+
+                            <div className="rounded-full border border-slate-300/80 px-3 py-1 text-xs font-medium text-slate-600 transition group-hover:border-brand-400 group-hover:text-brand-600 dark:border-slate-700 dark:text-slate-300 dark:group-hover:border-brand-400 dark:group-hover:text-brand-300">
+                                Case Study
+                            </div>
+                        </div>
+
+                        {/* Description */}
+                        <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">
+                            {project.description}
+                        </p>
+
+                        {/* Tech Stack */}
+                        <div className="mt-5 flex flex-wrap gap-2">
+                            {project.stack.map((item) => (
+                                <span
+                                    key={item}
+                                    className="rounded-full border border-slate-300/80 px-3 py-1 text-xs font-medium text-slate-700 dark:border-slate-700 dark:text-slate-200"
+                                >
+                                    {item}
+                                </span>
+                            ))}
+                        </div>
+
+                        {/* Buttons */}
+                        <div className="mt-6 flex flex-wrap gap-3">
+                            <a
+                                href={project.live}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-600 dark:bg-white dark:text-slate-950 dark:hover:bg-brand-200"
+                            >
+                                Live Demo
+                            </a>
+
+                            {/* GitHub button only if available */}
+                            {project.source && project.source !== '#' && (
+                                <a
+                                    href={project.source}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-brand-400 hover:text-brand-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-brand-400 dark:hover:text-brand-300"
+                                >
+                                    GitHub
+                                </a>
+                            )}
+                        </div>
+                    </motion.article>
+                ))}
+            </div>
+        </Section>
+    );
+}
+
+function Experience() {
+    return (
+        <Section id="experience" eyebrow="Experience" title="One year of hands-on Laravel development and full-stack project experience.">
+            <div className="grid gap-5">
+                {experience.map((item, index) => (
+                    <motion.article
+                        key={item.role}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{ duration: 0.45, delay: index * 0.08 }}
+                        className="section-card rounded-[1.75rem] p-6 sm:p-8"
+                    >
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                            <div>
+                                <p className="display-font text-2xl font-semibold text-slate-900 dark:text-white">{item.role}</p>
+                                <p className="mt-1 text-sm font-medium text-brand-600 dark:text-brand-300">{item.company}</p>
+                            </div>
+                            <div className="rounded-full border border-slate-300/80 px-4 py-2 text-sm font-medium text-slate-600 dark:border-slate-700 dark:text-slate-300">
+                                {item.period}
+                            </div>
+                        </div>
+                        <p className="mt-5 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300">{item.summary}</p>
+                        <div className="mt-6 grid gap-3 md:grid-cols-3">
+                            {item.points.map((point) => (
+                                <div
+                                    key={point}
+                                    className="rounded-[1.25rem] border border-slate-200/80 bg-white/75 p-4 text-sm leading-7 text-slate-600 dark:border-slate-800 dark:bg-slate-950/45 dark:text-slate-300"
+                                >
+                                    {point}
+                                </div>
+                            ))}
+                        </div>
+                    </motion.article>
+                ))}
+            </div>
+        </Section>
+    );
+}
+
+function Contact() {
+    const [name, setName] = useState('');
+    const [email, setEmail] = useState('');
+    const [projectType, setProjectType] = useState('');
+    const [message, setMessage] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitStatus, setSubmitStatus] = useState({ type: '', text: '' });
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        if (isSubmitting) return;
+
+        setIsSubmitting(true);
+        setSubmitStatus({ type: '', text: '' });
+
+        try {
+            await emailjs.send(
+                'service_m0qhxkh',          // ✅ Service ID
+                'template_2d6v40o',         // ✅ Template ID
+                {
+                    from_name: name,
+                    from_email: email,
+                    project_type: projectType,
+                    message: message,
+                },
+                '1tKSEyTlCVLVjkF_E'         // ✅ Public Key
+            );
+
+            setSubmitStatus({
+                type: 'success',
+                text: 'Message sent successfully! I will reply soon.'
+            });
+
+            setName('');
+            setEmail('');
+            setProjectType('');
+            setMessage('');
+
+        } catch (error) {
+            console.log(error);
+
+            setSubmitStatus({
+                type: 'error',
+                text: 'Failed to send message. Please try again.'
+            });
+
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    return (
+        <Section id="contact" eyebrow="Contact" title="Ready to discuss your next Laravel project.">
+            <div className="section-card rounded-[1.75rem] p-6">
+
+                <form className="grid gap-4" onSubmit={handleSubmit}>
+
+                    <FormField
+                        label="Your Name"
+                        placeholder="Enter your name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        required
+                    />
+
+                    <FormField
+                        label="Email"
+                        type="email"
+                        placeholder="Enter your email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                    />
+
+                    <FormField
+                        label="Project Type"
+                        placeholder="Web app, dashboard..."
+                        value={projectType}
+                        onChange={(e) => setProjectType(e.target.value)}
+                    />
+
+                    <label className="grid gap-2">
+                        <span className="text-sm font-semibold">Message</span>
+                        <textarea
+                            rows="5"
+                            placeholder="Tell me about your idea..."
+                            value={message}
+                            onChange={(e) => setMessage(e.target.value)}
+                            required
+                            className="rounded-[1.2rem] border border-slate-300/80 bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-brand-400 dark:border-slate-700 dark:bg-slate-950/55 dark:text-slate-100"
+                        />
+                    </label>
+
+                    {submitStatus.text ? (
+                        <p
+                            className={`text-sm font-medium ${submitStatus.type === 'success'
+                                ? 'text-emerald-600 dark:text-emerald-300'
+                                : 'text-rose-600 dark:text-rose-300'
+                                }`}
+                        >
+                            {submitStatus.text}
+                        </p>
+                    ) : null}
+
+                    <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="rounded-full bg-black py-3 text-white transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-70"
+                    >
+                        {isSubmitting ? 'Sending...' : 'Send Message'}
+                    </button>
+
+                </form>
+                <p className="text-xs text-slate-500 mt-2">
+                    I usually respond within 24 hours.
+                </p>
+            </div>
+        </Section>
+    );
+}
+
+
+
+function Footer({ year }) {
+    return (
+        <footer className="container-shell relative z-10 border-t border-slate-200/70 py-8 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <p>&copy; {year} Monu Kumar. Built with Laravel & React.</p>
+                <div className="flex gap-4">
+                    <a href="https://github.com/mlkmonu" className="transition hover:text-brand-500 dark:hover:text-brand-300">
+                        GitHub
+                    </a>
+
+            <a 
+  href="https://www.linkedin.com/in/monu-kumar-a31b6982" 
+  target="_blank"
+  rel="noopener noreferrer"
+  className="transition hover:text-brand-500 dark:hover:text-brand-300"
+>
+  LinkedIn
+</a>
+
+                    
+                                        <a 
+  href="mailto:monumlk01@gmail.com" 
+  className="transition hover:text-brand-500 dark:hover:text-brand-300"
+>
+  Email
+</a>
+                </div>
+            </div>
+        </footer>
+    );
+}
+
+function Section({ id, eyebrow, title, children }) {
+    return (
+        <motion.section
+            id={id}
+            initial={{ opacity: 0, y: 26 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.55 }}
+            className="mt-18 scroll-mt-28 pt-18"
+        >
+            <div className="mb-8">
+                <p className="text-sm font-semibold uppercase tracking-[0.28em] text-slate-500 dark:text-slate-400">{eyebrow}</p>
+                <h2 className="display-font mt-3 max-w-3xl text-3xl font-semibold text-slate-900 sm:text-4xl dark:text-white">
+                    {title}
+                </h2>
+            </div>
+            {children}
+        </motion.section>
+    );
+}
+
+function MiniCard({ title, text }) {
+    return (
+        <div className="section-card rounded-[1.35rem] p-5">
+            <h3 className="display-font text-xl font-semibold text-slate-900 dark:text-white">{title}</h3>
+            <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{text}</p>
+        </div>
+    );
+}
+
+function FormField({ label, type = 'text', placeholder, value, onChange, required = false }) {
+    return (
+        <label className="grid gap-2">
+            <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">{label}</span>
+            <input
+                type={type}
+                placeholder={placeholder}
+                value={value}
+                onChange={onChange}
+                required={required}
+                className="rounded-[1.2rem] border border-slate-300/80 bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-brand-400 dark:border-slate-700 dark:bg-slate-950/55 dark:text-slate-100"
+            />
+        </label>
+    );
+}
+
+function BackgroundGlow() {
+    return (
+        <AnimatePresence>
+            <div className="pointer-events-none absolute inset-0 overflow-hidden">
+                <motion.div
+                    animate={{ x: [0, 30, 0], y: [0, 24, 0] }}
+                    transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+                    className="absolute left-[-8rem] top-12 h-64 w-64 rounded-full bg-brand-300/20 blur-3xl dark:bg-brand-500/15"
+                />
+                <motion.div
+                    animate={{ x: [0, -28, 0], y: [0, -20, 0] }}
+                    transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+                    className="absolute right-[-4rem] top-80 h-72 w-72 rounded-full bg-teal-300/20 blur-3xl dark:bg-teal-300/12"
+                />
+            </div>
+        </AnimatePresence>
+    );
+}
+
+const rootElement = document.getElementById('app');
+
+if (rootElement) {
+    createRoot(rootElement).render(
+        <React.StrictMode>
+            <App />
+        </React.StrictMode>,
+    );
+}
