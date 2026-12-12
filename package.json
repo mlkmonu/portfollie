@@ -1,0 +1,12 @@
+{
+  "name": "portfollie-main",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix portfollie-main run dev",
+    "build": "npm --prefix portfollie-main run build",
+    "install:app": "npm --prefix portfollie-main install"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

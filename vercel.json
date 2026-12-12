@@ -1,0 +1,6 @@
+{
+  "framework": "vite",
+  "installCommand": "npm --prefix portfollie-main install",
+  "buildCommand": "npm --prefix portfollie-main run build",
+  "outputDirectory": "portfollie-main/dist"
+}
