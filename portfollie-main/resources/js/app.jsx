@@ -1,9 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import profileImg from "../../src/assets/monumlk.jpg";
+import profileImg from '../../src/assets/monumlk.jpg';
 const profileImage = profileImg;
 // import { AnimatePresence, eachAxis, motion } from 'framer-motion';
-import emailjs from '@emailjs/browser';
 import { AnimatePresence, motion } from 'framer-motion';
 // import axios from 'axios';
 import '../css/app.css';
@@ -16,12 +15,6 @@ const navigation = [
     { label: 'Experience', href: '#experience' },
     { label: 'Contact', href: '#contact' },
 ];
-
-
-
-// EmailJS (BEST for React without backend)
-// ======================= UPDATED CONTENT =======================
-// https://portfollie.vercel.app/
 
 
 
@@ -619,59 +612,42 @@ function Contact() {
             return;
         }
 
+        if (!/^\S+@\S+\.\S+$/.test(trimmedEmail)) {
+            setSubmitStatus({
+                type: 'error',
+                text: 'Please enter a valid email address.'
+            });
+            return;
+        }
+
         setIsSubmitting(true);
         setSubmitStatus({ type: '', text: '' });
 
-        try {
-            await emailjs.send(
-                'service_m0qhxkh',
-                'template_2d6v40o',
-                {
-                    to_email: 'monumlk01@gmail.com',
-                    from_name: trimmedName,
-                    name: trimmedName,
-                    from_email: trimmedEmail,
-                    email: trimmedEmail,
-                    reply_to: trimmedEmail,
-                    project_type: trimmedProjectType || 'Not specified',
-                    message: trimmedMessage,
-                },
-                {
-                    publicKey: '1tKSEyTlCVLVjkF_E',
-                }
-            );
+        const subject = encodeURIComponent(`Portfolio inquiry from ${trimmedName}`);
+        const body = encodeURIComponent(
+            `Name: ${trimmedName}\nEmail: ${trimmedEmail}\nProject Type: ${trimmedProjectType || 'Not specified'}\n\nMessage:\n${trimmedMessage}`
+        );
 
-            setSubmitStatus({
-                type: 'success',
-                text: 'Message sent successfully! I will reply soon.'
-            });
+        setSubmitStatus({
+            type: 'success',
+            text: 'Your email app has been opened. Review the details and press Send.'
+        });
 
-            setName('');
-            setEmail('');
-            setProjectType('');
-            setMessage('');
-
-        } catch (error) {
-            console.error('EmailJS submission failed:', error);
-
-            setSubmitStatus({
-                type: 'error',
-                text: 'Unable to send automatically. Please email monumlk01@gmail.com directly.'
-            });
-
-        } finally {
-            setIsSubmitting(false);
-        }
+        setIsSubmitting(false);
+        window.location.href = `mailto:monumlk01@gmail.com?subject=${subject}&body=${body}`;
     };
 
     return (
         <Section id="contact" eyebrow="Contact" title="Ready to discuss your next web development project.">
             <div className="section-card rounded-[1.75rem] p-6">
 
-                <form className="grid gap-4" onSubmit={handleSubmit}>
-
+                <form
+                    className="grid gap-4"
+                    onSubmit={handleSubmit}
+                >
                     <FormField
                         label="Your Name"
+                        name="name"
                         placeholder="Enter your name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
@@ -680,6 +656,7 @@ function Contact() {
 
                     <FormField
                         label="Email"
+                        name="email"
                         type="email"
                         placeholder="Enter your email"
                         value={email}
@@ -689,6 +666,7 @@ function Contact() {
 
                     <FormField
                         label="Project Type"
+                        name="project_type"
                         placeholder="Web app, dashboard..."
                         value={projectType}
                         onChange={(e) => setProjectType(e.target.value)}
@@ -698,6 +676,7 @@ function Contact() {
                         <span className="text-sm font-semibold">Message</span>
                         <textarea
                             rows="5"
+                            name="message"
                             placeholder="Tell me about your idea..."
                             value={message}
                             onChange={(e) => setMessage(e.target.value)}
@@ -798,12 +777,13 @@ function MiniCard({ title, text }) {
     );
 }
 
-function FormField({ label, type = 'text', placeholder, value, onChange, required = false }) {
+function FormField({ label, name, type = 'text', placeholder, value, onChange, required = false }) {
     return (
         <label className="grid gap-2">
             <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">{label}</span>
             <input
                 type={type}
+                name={name}
                 placeholder={placeholder}
                 value={value}
                 onChange={onChange}
