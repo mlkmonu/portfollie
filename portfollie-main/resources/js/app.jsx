@@ -55,6 +55,7 @@ const projects = [
         result:
             'Delivered a polished, fully manageable business website that presents 500+ quality products, PCD franchise opportunities, and enquiry workflows while making product and business information easy for visitors and administrators to manage.',
         stack: ['Core PHP', 'MySQL', 'HTML5', 'CSS3', 'JavaScript', 'Bootstrap'],
+        image: 'https://image.thum.io/get/width/1200/crop/630/noanimate/https://www.missionlaboratories.co.in/updated_site/',
         live: 'https://www.missionlaboratories.co.in/updated_site/',
         source: '',
     },
@@ -66,6 +67,7 @@ const projects = [
         result:
             'Streamlined the complete donation lifecycle, enabled secure recurring and one-time payments, and helped administrators track transactions and manage donation records efficiently.',
         stack: ['Laravel', 'PHP', 'MySQL', 'Stripe', 'JavaScript', 'Bootstrap'],
+        image: 'https://image.thum.io/get/width/1200/crop/630/noanimate/https://www.radheshamka.com/',
         live: 'https://www.radheshamka.com/',
         source: '',
     },
@@ -77,6 +79,7 @@ const projects = [
         result:
             'Helped improve UI stability and reduced usability issues reported in production.',
         stack: ['Manual Testing', 'UI QA'],
+        image: 'https://image.thum.io/get/width/1200/crop/630/noanimate/https://hospicetalk.com/',
         live: 'https://hospicetalk.com/',
         source: '',
     },
@@ -88,6 +91,7 @@ const projects = [
         result:
             'Created a visually consistent and easy-to-browse pharmaceutical showcase that presents Linco Healthcare’s product range, PCD franchise services, manufacturing capabilities, and business offerings in a structured, engaging format.',
         stack: ['WordPress', 'PHP', 'Elementor', 'HTML5', 'CSS3', 'Photoshop'],
+        image: 'https://image.thum.io/get/width/1200/crop/630/noanimate/https://lincohealthcare.com/',
         live: 'https://lincohealthcare.com/',
         source: '',
     },
@@ -99,6 +103,7 @@ const projects = [
         result:
             'Delivered a clean, responsive, and easy-to-navigate pharmaceutical website that presents products, franchise opportunities, company information, ratings, and enquiry options in a consistent and engaging format.',
         stack: ['WordPress', 'PHP', 'Elementor', 'HTML5', 'CSS3', 'JavaScript'],
+        image: 'https://image.thum.io/get/width/1200/crop/630/noanimate/https://www.mitokayalifesciences.com/',
         live: 'https://www.mitokayalifesciences.com/',
         source: '',
     },
@@ -499,6 +504,8 @@ function Projects() {
                             </div>
                         </div>
 
+                        <ProjectPreview project={project} index={index} />
+
                         {/* Description */}
                         <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">
                             {project.description}
@@ -810,6 +817,55 @@ function BackgroundGlow() {
                 />
             </div>
         </AnimatePresence>
+    );
+}
+
+function ProjectPreview({ project, index }) {
+    const [imageFailed, setImageFailed] = useState(false);
+
+    return (
+        <a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/preview mt-5 block overflow-hidden rounded-[1.35rem] border border-slate-200/80 bg-slate-100 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-slate-700/80 dark:bg-slate-950"
+            aria-label={`Open ${project.title} live website`}
+        >
+            <div className="flex h-9 items-center gap-1.5 border-b border-slate-200/80 bg-white/90 px-3 dark:border-slate-700/80 dark:bg-slate-900">
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                <div className="ml-2 h-4 max-w-[75%] flex-1 rounded-full bg-slate-100 px-2 dark:bg-slate-800" />
+            </div>
+
+            <div className="relative aspect-[16/9] overflow-hidden bg-slate-200 dark:bg-slate-900">
+                {!imageFailed ? (
+                    <img
+                        src={project.image}
+                        alt={`${project.title} website preview`}
+                        loading="lazy"
+                        onError={() => setImageFailed(true)}
+                        className="h-full w-full object-cover object-top transition duration-500 group-hover/preview:scale-[1.025]"
+                    />
+                ) : (
+                    <div className="absolute inset-0 flex items-center justify-center bg-[linear-gradient(135deg,#0f172a,#1d4ed8,#18a0ae)]">
+                        <div className="mx-6 max-w-sm text-center">
+                            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-2xl font-bold text-white">
+                                {String(index + 1).padStart(2, '0')}
+                            </div>
+                            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-200">Live Project</p>
+                            <p className="mt-2 text-lg font-semibold text-white">{project.title}</p>
+                        </div>
+                    </div>
+                )}
+
+                <div className="absolute inset-0 flex items-end justify-end bg-gradient-to-t from-slate-950/25 via-transparent to-transparent p-3 opacity-0 transition group-hover/preview:opacity-100">
+                    <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-lg">
+                        View website
+                    </span>
+                </div>
+            </div>
+        </a>
     );
 }
 
