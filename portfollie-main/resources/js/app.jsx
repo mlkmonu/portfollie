@@ -1255,38 +1255,16 @@ function BlogAdmin() {
 }
 
 function FloatingActionSidebar() {
-    const [showLabel, setShowLabel] = useState(false);
-
     return (
         <aside
-            aria-label="Quick contact actions"
-            className="fixed right-3 top-1/2 z-40 flex -translate-y-1/2 flex-col items-end gap-3 sm:right-5"
+            aria-label="WhatsApp contact"
+            className="fixed bottom-5 right-4 z-40 sm:right-5"
         >
-            <button
-                type="button"
-                onMouseEnter={() => setShowLabel(true)}
-                onMouseLeave={() => setShowLabel(false)}
-                onClick={() => {
-                    window.location.hash = 'contact';
-                }}
-                className="group flex items-center gap-2 rounded-full border border-white/20 bg-slate-950/95 p-1.5 pr-3 text-white shadow-[0_10px_35px_rgba(15,23,42,0.25)] backdrop-blur transition hover:-translate-x-1 hover:bg-brand-600 dark:border-slate-700 dark:bg-white dark:text-slate-950 dark:hover:bg-brand-200"
-                aria-label="Hire Me"
-            >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(135deg,#2563eb,#14b8a6)] text-sm font-bold text-white">
-                    HM
-                </span>
-                <span className={`hidden text-sm font-semibold sm:inline ${showLabel ? '' : ''}`}>
-                    Hire Me
-                </span>
-            </button>
-
             <a
                 href="https://wa.me/919592667091?text=Hello%20Monu%2C%20I%20visited%20your%20portfolio%20and%20want%20to%20discuss%20a%20project."
                 target="_blank"
                 rel="noopener noreferrer"
-                onMouseEnter={() => setShowLabel(true)}
-                onMouseLeave={() => setShowLabel(false)}
-                className="group flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_35px_rgba(37,211,102,0.35)] transition hover:-translate-x-1 hover:scale-105 hover:bg-[#1fb85a] sm:h-16 sm:w-16"
+                className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgba(37,211,102,0.35)] transition hover:scale-105 hover:bg-[#1fb85a] sm:h-16 sm:w-16"
                 aria-label="Chat on WhatsApp"
             >
                 <svg viewBox="0 0 32 32" aria-hidden="true" className="h-7 w-7 fill-current sm:h-8 sm:w-8">
