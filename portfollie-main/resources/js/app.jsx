@@ -14,6 +14,7 @@ const navigation = [
     { label: 'Projects', href: '#projects' },
     { label: 'Experience', href: '#experience' },
     { label: 'Blog', href: '#blog' },
+    { label: 'Reviews', href: '#reviews' },
     { label: 'Contact', href: '#contact' },
 ];
 
@@ -235,6 +236,8 @@ function App() {
                     <BlogAdmin />
                 ) : pageHash === '#blog' || pageHash.startsWith('#blog/') ? (
                     <BlogPage pageHash={pageHash} />
+                ) : pageHash === '#reviews' ? (
+                    <Reviews />
                 ) : (
                     <>
                         <Hero />
@@ -242,6 +245,7 @@ function App() {
                         <Skills />
                         <Projects />
                         <Experience />
+                        <Reviews />
                         <Contact />
                     </>
                 )}
@@ -469,7 +473,6 @@ function About() {
 
                     I work on:
                     • Frontend and backend web development
-                    • REST API and payment gateway integration
                     • Database design and optimization
 
                     I continuously improve my skills by building real projects and solving practical development challenges.
@@ -695,6 +698,232 @@ function Experience() {
                     </motion.article>
                 ))}
             </div>
+        </Section>
+    );
+}
+
+function Reviews() {
+    const [reviews, setReviews] = useState([]);
+    const [average, setAverage] = useState(0);
+    const [loading, setLoading] = useState(true);
+    const [modalOpen, setModalOpen] = useState(false);
+    const [name, setName] = useState('');
+    const [role, setRole] = useState('');
+    const [message, setMessage] = useState('');
+    const [rating, setRating] = useState(0);
+    const [hoverRating, setHoverRating] = useState(0);
+    const [submitting, setSubmitting] = useState(false);
+    const [status, setStatus] = useState({ type: '', text: '' });
+
+    const loadReviews = async () => {
+        setLoading(true);
+        try {
+            const response = await fetch('/api/reviews', { headers: { Accept: 'application/json' } });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.message || 'Could not load reviews');
+            setReviews(result.reviews || []);
+            setAverage(Number(result.average || 0));
+        } catch (error) {
+            setReviews([]);
+            setAverage(0);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        loadReviews();
+    }, []);
+
+    useEffect(() => {
+        if (!modalOpen) return;
+        const handleEscape = (event) => {
+            if (event.key === 'Escape') setModalOpen(false);
+        };
+        document.addEventListener('keydown', handleEscape);
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.removeEventListener('keydown', handleEscape);
+            document.body.style.overflow = '';
+        };
+    }, [modalOpen]);
+
+    const submitReview = async (event) => {
+        event.preventDefault();
+        const trimmedName = name.trim();
+        const trimmedMessage = message.trim();
+
+        if (!trimmedName || !trimmedMessage || rating < 1) {
+            setStatus({ type: 'error', text: 'Please add your name, rating, and review.' });
+            return;
+        }
+
+        setSubmitting(true);
+        setStatus({ type: '', text: '' });
+
+        try {
+            const response = await fetch('/api/reviews', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({ name: trimmedName, role: role.trim(), rating, message: trimmedMessage }),
+            });
+            const result = await response.json().catch(() => null);
+            if (!response.ok || result?.success !== true) {
+                throw new Error(result?.message || 'Could not submit review');
+            }
+
+            const nextReviews = [result.review, ...reviews];
+            setReviews(nextReviews);
+            setAverage(nextReviews.reduce((sum, item) => sum + Number(item.rating), 0) / nextReviews.length);
+            setName('');
+            setRole('');
+            setMessage('');
+            setRating(0);
+            setModalOpen(false);
+            setStatus({ type: 'success', text: 'Thank you! Your review has been published.' });
+        } catch (error) {
+            setStatus({ type: 'error', text: error.message || 'Could not submit review.' });
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
+    const StarRow = ({ value = 0, interactive = false }) => (
+        <div className="flex items-center gap-1" onMouseLeave={() => interactive && setHoverRating(0)}>
+            {[1, 2, 3, 4, 5].map((star) => {
+                const filled = star <= (interactive ? (hoverRating || rating) : value);
+                return interactive ? (
+                    <button
+                        key={star}
+                        type="button"
+                        onClick={() => setRating(star)}
+                        onMouseEnter={() => setHoverRating(star)}
+                        className="rounded p-0.5 transition hover:scale-110"
+                        aria-label={`${star} star${star === 1 ? '' : 's'}`}
+                    >
+                        <svg viewBox="0 0 24 24" className={`h-7 w-7 ${filled ? 'fill-amber-400 text-amber-400' : 'fill-slate-200 text-slate-200 dark:fill-slate-700 dark:text-slate-700'}`}>
+                            <path d="M12 2.5l2.9 5.88 6.49.94-4.69 4.57 1.11 6.46L12 17.31l-5.81 3.05 1.11-6.46-4.69-4.57 6.49-.94L12 2.5z" />
+                        </svg>
+                    </button>
+                ) : (
+                    <svg key={star} viewBox="0 0 24 24" className={`h-5 w-5 ${filled ? 'fill-amber-400 text-amber-400' : 'fill-slate-200 text-slate-200 dark:fill-slate-700 dark:text-slate-700'}`}>
+                        <path d="M12 2.5l2.9 5.88 6.49.94-4.69 4.57 1.11 6.46L12 17.31l-5.81 3.05 1.11-6.46-4.69-4.57 6.49-.94L12 2.5z" />
+                    </svg>
+                );
+            })}
+        </div>
+    );
+
+    return (
+        <Section id="reviews" eyebrow="Client Feedback" title="Hear from the people I've worked with.">
+            <div className="section-card mb-6 grid gap-6 rounded-[1.75rem] p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
+                <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-600 dark:text-brand-300">Have we worked together?</p>
+                    <h3 className="display-font mt-3 text-2xl font-semibold text-slate-900 dark:text-white">Share your experience</h3>
+                    <p className="mt-2 max-w-xl text-sm leading-7 text-slate-600 dark:text-slate-300">Your feedback helps me grow and helps future clients understand my work.</p>
+                </div>
+                <button
+                    type="button"
+                    onClick={() => { setStatus({ type: '', text: '' }); setModalOpen(true); }}
+                    className="inline-flex items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-600 dark:bg-white dark:text-slate-950"
+                >
+                    Leave a Review
+                </button>
+            </div>
+
+            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-3">
+                    <span className="display-font text-4xl font-semibold text-slate-900 dark:text-white">{average ? average.toFixed(1) : '0.0'}</span>
+                    <div>
+                        <StarRow value={Math.round(average)} />
+                        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Based on {reviews.length} review{reviews.length === 1 ? '' : 's'}</p>
+                    </div>
+                </div>
+            </div>
+
+            {status.text && status.type === 'success' ? (
+                <p className="mb-5 rounded-[1rem] border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300">{status.text}</p>
+            ) : null}
+
+            {loading ? (
+                <div className="section-card rounded-[1.75rem] p-8 text-center text-slate-500">Loading reviews...</div>
+            ) : reviews.length ? (
+                <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                    {reviews.map((item) => {
+                        const initials = String(item.name).split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
+                        return (
+                            <motion.article
+                                key={item.id}
+                                initial={{ opacity: 0, y: 18 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, amount: 0.15 }}
+                                className="section-card flex min-h-64 flex-col rounded-[1.5rem] p-6"
+                            >
+                                <StarRow value={Number(item.rating)} />
+                                <p className="mt-5 flex-1 text-sm leading-7 text-slate-700 dark:text-slate-300">“{item.message}”</p>
+                                <div className="mt-6 flex items-center gap-3">
+                                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#1d63f2,#7ce0d3)] text-sm font-bold text-white">{initials}</div>
+                                    <div>
+                                        <p className="font-semibold text-slate-900 dark:text-white">{item.name}</p>
+                                        {item.role ? <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{item.role}</p> : null}
+                                    </div>
+                                </div>
+                            </motion.article>
+                        );
+                    })}
+                </div>
+            ) : (
+                <div className="section-card rounded-[1.75rem] p-8 text-center text-slate-600 dark:text-slate-300">
+                    No reviews yet. Be the first to share your experience.
+                </div>
+            )}
+
+            <AnimatePresence>
+                {modalOpen ? (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm"
+                        onMouseDown={(event) => { if (event.target === event.currentTarget) setModalOpen(false); }}
+                    >
+                        <motion.div
+                            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: 16, scale: 0.97 }}
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="review-modal-title"
+                            className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:p-8"
+                        >
+                            <div className="flex items-start justify-between gap-4">
+                                <div>
+                                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-600 dark:text-brand-300">Your Feedback</p>
+                                    <h3 id="review-modal-title" className="display-font mt-2 text-2xl font-semibold text-slate-900 dark:text-white">Leave a review</h3>
+                                </div>
+                                <button type="button" onClick={() => setModalOpen(false)} className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 text-xl text-slate-500 transition hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800" aria-label="Close review form">×</button>
+                            </div>
+
+                            <form onSubmit={submitReview} className="mt-6 grid gap-5">
+                                <div>
+                                    <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">Rating</span>
+                                    <div className="mt-2"><StarRow interactive /></div>
+                                </div>
+                                <FormField label="Your Name" name="review_name" placeholder="Enter your name" value={name} onChange={(event) => setName(event.target.value)} required />
+                                <FormField label="Role / Company (optional)" name="review_role" placeholder="e.g. CEO, TechCorp" value={role} onChange={(event) => setRole(event.target.value)} />
+                                <label className="grid gap-2">
+                                    <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">Review</span>
+                                    <textarea rows="5" value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Tell me about your experience..." required maxLength="1500" className="rounded-[1.2rem] border border-slate-300/80 bg-white/80 px-4 py-3 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-brand-400 dark:border-slate-700 dark:bg-slate-950/55 dark:text-slate-100" />
+                                </label>
+                                {status.text && status.type === 'error' ? <p className="text-sm font-medium text-rose-600 dark:text-rose-300">{status.text}</p> : null}
+                                <button type="submit" disabled={submitting} className="rounded-full bg-slate-950 py-3 text-sm font-semibold text-white transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-70 dark:bg-white dark:text-slate-950">
+                                    {submitting ? 'Submitting...' : 'Submit Review'}
+                                </button>
+                            </form>
+                        </motion.div>
+                    </motion.div>
+                ) : null}
+            </AnimatePresence>
         </Section>
     );
 }
