@@ -13,6 +13,7 @@ const navigation = [
     { label: 'Skills', href: '#skills' },
     { label: 'Projects', href: '#projects' },
     { label: 'Experience', href: '#experience' },
+    { label: 'Blog', href: '#blog' },
     { label: 'Contact', href: '#contact' },
 ];
 
@@ -192,6 +193,13 @@ function App() {
     }, [theme]);
 
     const yearLabel = useMemo(() => new Date().getFullYear(), []);
+    const [pageHash, setPageHash] = useState(window.location.hash || '');
+
+    useEffect(() => {
+        const handleHashChange = () => setPageHash(window.location.hash || '');
+        window.addEventListener('hashchange', handleHashChange);
+        return () => window.removeEventListener('hashchange', handleHashChange);
+    }, []);
 
     useEffect(() => {
         const notificationKey = 'portfolio-visit-notified';
@@ -223,12 +231,20 @@ function App() {
             <BackgroundGlow />
             <Header theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
             <main className="container-shell relative z-10 pb-16 pt-12 sm:pb-24 sm:pt-16">
-                <Hero />
-                <About />
-                <Skills />
-                <Projects />
-                <Experience />
-                <Contact />
+                {pageHash === '#admin' ? (
+                    <BlogAdmin />
+                ) : pageHash === '#blog' || pageHash.startsWith('#blog/') ? (
+                    <BlogPage pageHash={pageHash} />
+                ) : (
+                    <>
+                        <Hero />
+                        <About />
+                        <Skills />
+                        <Projects />
+                        <Experience />
+                        <Contact />
+                    </>
+                )}
             </main>
             <Footer year={yearLabel} />
         </div>
@@ -982,6 +998,258 @@ function ProjectPreview({ project, index }) {
                 </div>
             </div>
         </a>
+    );
+}
+
+function BlogPage({ pageHash }) {
+    const [posts, setPosts] = useState([]);
+    const [post, setPost] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const slug = pageHash.startsWith('#blog/') ? pageHash.slice(6) : '';
+
+        setLoading(true);
+        setPost(null);
+
+        const url = slug
+            ? `/api/blog?slug=${encodeURIComponent(slug)}`
+            : '/api/blog';
+
+        fetch(url, { headers: { Accept: 'application/json' } })
+            .then((response) => response.json())
+            .then((result) => {
+                if (slug) setPost(result.post || null);
+                else setPosts(result.posts || []);
+            })
+            .catch(() => {
+                if (slug) setPost(null);
+                else setPosts([]);
+            })
+            .finally(() => setLoading(false));
+    }, [pageHash]);
+
+    if (loading) {
+        return <div className="section-card rounded-[1.75rem] p-8 text-center text-slate-500">Loading blog...</div>;
+    }
+
+    if (post) {
+        return (
+            <article className="section-card mx-auto max-w-4xl rounded-[1.75rem] p-6 sm:p-10">
+                <button
+                    type="button"
+                    onClick={() => { window.location.hash = 'blog'; }}
+                    className="mb-6 text-sm font-semibold text-brand-600 dark:text-brand-300"
+                >
+                    ← Back to Blog
+                </button>
+                {post.featured_image ? (
+                    <img src={post.featured_image} alt={post.title} className="mb-7 aspect-[16/8] w-full rounded-[1.25rem] object-cover" />
+                ) : null}
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-600 dark:text-brand-300">{post.category}</p>
+                <h1 className="display-font mt-3 text-3xl font-semibold text-slate-900 sm:text-4xl dark:text-white">{post.title}</h1>
+                {post.published_at ? (
+                    <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
+                        {new Date(post.published_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+                    </p>
+                ) : null}
+                <div className="mt-8 whitespace-pre-wrap text-sm leading-8 text-slate-700 sm:text-base dark:text-slate-300">
+                    {post.content}
+                </div>
+            </article>
+        );
+    }
+
+    if (pageHash.startsWith('#blog/')) {
+        return (
+            <div className="section-card rounded-[1.75rem] p-8 text-center">
+                <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">Post not found</h1>
+                <a href="#blog" className="mt-5 inline-block text-sm font-semibold text-brand-600">View all posts</a>
+            </div>
+        );
+    }
+
+    return (
+        <section>
+            <div className="mb-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-600 dark:text-brand-300">Blog</p>
+                <h1 className="display-font mt-3 text-3xl font-semibold text-slate-900 sm:text-4xl dark:text-white">Latest insights & articles</h1>
+            </div>
+
+            {posts.length ? (
+                <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                    {posts.map((item) => (
+                        <motion.article key={item.id} whileHover={{ y: -5 }} className="section-card overflow-hidden rounded-[1.5rem]">
+                            {item.featured_image ? (
+                                <img src={item.featured_image} alt={item.title} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+                            ) : (
+                                <div className="aspect-[16/10] bg-[linear-gradient(135deg,#172554,#2563eb,#14b8a6)]" />
+                            )}
+                            <div className="p-5">
+                                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-300">{item.category}</p>
+                                <h2 className="display-font mt-3 text-xl font-semibold text-slate-900 dark:text-white">{item.title}</h2>
+                                {item.excerpt ? <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{item.excerpt}</p> : null}
+                                <a href={`#blog/${item.slug}`} className="mt-5 inline-block text-sm font-semibold text-brand-600 dark:text-brand-300">Read article →</a>
+                            </div>
+                        </motion.article>
+                    ))}
+                </div>
+            ) : (
+                <div className="section-card rounded-[1.75rem] p-8 text-center text-slate-600 dark:text-slate-300">
+                    No published posts yet.
+                </div>
+            )}
+        </section>
+    );
+}
+
+function BlogAdmin() {
+    const [password, setPassword] = useState('');
+    const [token, setToken] = useState(() => window.localStorage.getItem('blog-admin-token') || '');
+    const [posts, setPosts] = useState([]);
+    const [status, setStatus] = useState({ type: '', text: '' });
+    const [editingId, setEditingId] = useState(null);
+    const [form, setForm] = useState({
+        title: '', slug: '', excerpt: '', content: '', featuredImage: '', category: 'General', status: 'draft',
+    });
+
+    const loadPosts = async (activeToken = token) => {
+        if (!activeToken) return;
+        const response = await fetch('/api/blog?admin=true', {
+            headers: { Authorization: `Bearer ${activeToken}` },
+        });
+        const result = await response.json();
+        if (response.ok) setPosts(result.posts || []);
+    };
+
+    useEffect(() => {
+        if (token) loadPosts(token);
+    }, []);
+
+    const login = async (event) => {
+        event.preventEvent?.();
+        event.preventDefault();
+
+        const response = await fetch('/api/auth', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password }),
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+            setStatus({ type: 'error', text: result.message || 'Login failed' });
+            return;
+        }
+
+        window.localStorage.setItem('blog-admin-token', result.token);
+        setToken(result.token);
+        setPassword('');
+        setStatus({ type: 'success', text: 'Login successful.' });
+        loadPosts(result.token);
+    };
+
+    const savePost = async (event) => {
+        event.preventDefault();
+
+        const method = editingId ? 'PUT' : 'POST';
+        const response = await fetch('/api/blog', {
+            method,
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            body: JSON.stringify({ ...form, id: editingId }),
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+            setStatus({ type: 'error', text: result.message || 'Could not save post.' });
+            return;
+        }
+
+        setStatus({ type: 'success', text: form.status === 'published' ? 'Post published.' : 'Draft saved.' });
+        setEditingId(null);
+        setForm({ title: '', slug: '', excerpt: '', content: '', featuredImage: '', category: 'General', status: 'draft' });
+        loadPosts(token);
+    };
+
+    const editPost = (item) => {
+        setEditingId(item.id);
+        setForm({
+            title: item.title || '',
+            slug: item.slug || '',
+            excerpt: item.excerpt || '',
+            content: item.content || '',
+            featuredImage: item.featured_image || '',
+            category: item.category || 'General',
+            status: item.status || 'draft',
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const deletePost = async (id) => {
+        if (!window.confirm('Delete this blog post permanently?')) return;
+
+        const response = await fetch(`/api/blog?id=${id}`, {
+            method: 'DELETE',
+            headers: { Authorization: `Bearer ${token}` },
+        });
+        if (response.ok) {
+            setStatus({ type: 'success', text: 'Post deleted.' });
+            loadPosts(token);
+        } else {
+            setStatus({ type: 'error', text: 'Could not delete post.' });
+        }
+    };
+
+    if (!token) {
+        return (
+            <div className="mx-auto max-w-md">
+                <form onSubmit={login} className="section-card rounded-[1.75rem] p-6">
+                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-600">Admin</p>
+                    <h1 className="mt-3 text-2xl font-semibold text-slate-900 dark:text-white">Blog login</h1>
+                    <label className="mt-6 grid gap-2">
+                        <span className="text-sm font-semibold">Password</span>
+                        <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} required className="rounded-[1rem] border border-slate-300 px-4 py-3 dark:border-slate-700 dark:bg-slate-950" />
+                    </label>
+                    {status.text ? <p className={`mt-4 text-sm ${status.type === 'success' ? 'text-emerald-600' : 'text-rose-600'}`}>{status.text}</p> : null}
+                    <button type="submit" className="mt-5 w-full rounded-full bg-slate-950 py-3 font-semibold text-white dark:bg-white dark:text-slate-950">Login</button>
+                </form>
+            </div>
+        );
+    }
+
+    return (
+        <section>
+            <div className="mb-6 flex items-center justify-between gap-4">
+                <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-600">Admin</p>
+                    <h1 className="mt-2 text-3xl font-semibold text-slate-900 dark:text-white">Blog Manager</h1>
+                </div>
+                <button type="button" onClick={() => { window.localStorage.removeItem('blog-admin-token'); setToken(''); }} className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold dark:border-slate-700">Logout</button>
+            </div>
+
+            <form onSubmit={savePost} className="section-card mb-8 grid gap-4 rounded-[1.75rem] p-6">
+                <div className="grid gap-4 md:grid-cols-2">
+                    <label className="grid gap-2"><span className="text-sm font-semibold">Post title</span><input value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} required className="rounded-[1rem] border border-slate-300 px-4 py-3 dark:border-slate-700 dark:bg-slate-950" /></label>
+                    <label className="grid gap-2"><span className="text-sm font-semibold">Slug</span><input value={form.slug} onChange={(event) => setForm({ ...form, slug: event.target.value })} placeholder="auto-generated" className="rounded-[1rem] border border-slate-300 px-4 py-3 dark:border-slate-700 dark:bg-slate-950" /></label>
+                    <label className="grid gap-2"><span className="text-sm font-semibold">Category</span><input value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value })} className="rounded-[1rem] border border-slate-300 px-4 py-3 dark:border-slate-700 dark:bg-slate-950" /></label>
+                    <label className="grid gap-2"><span className="text-sm font-semibold">Status</span><select value={form.status} onChange={(event) => setForm({ ...form, status: event.target.value })} className="rounded-[1rem] border border-slate-300 px-4 py-3 dark:border-slate-700 dark:bg-slate-950"><option value="draft">Draft</option><option value="published">Published</option></select></label>
+                </div>
+                <label className="grid gap-2"><span className="text-sm font-semibold">Featured image URL</span><input type="url" value={form.featuredImage} onChange={(event) => setForm({ ...form, featuredImage: event.target.value })} placeholder="https://example.com/image.jpg" className="rounded-[1rem] border border-slate-300 px-4 py-3 dark:border-slate-700 dark:bg-slate-950" /></label>
+                <label className="grid gap-2"><span className="text-sm font-semibold">Short description</span><textarea rows="3" value={form.excerpt} onChange={(event) => setForm({ ...form, excerpt: event.target.value })} className="rounded-[1rem] border border-slate-300 px-4 py-3 dark:border-slate-700 dark:bg-slate-950" /></label>
+                <label className="grid gap-2"><span className="text-sm font-semibold">Post content</span><textarea rows="12" value={form.content} onChange={(event) => setForm({ ...form, content: event.target.value })} required className="rounded-[1rem] border border-slate-300 px-4 py-3 dark:border-slate-700 dark:bg-slate-950" /></label>
+                {status.text ? <p className={`text-sm ${status.type === 'success' ? 'text-emerald-600' : 'text-rose-600'}`}>{status.text}</p> : null}
+                <div className="flex gap-3"><button type="submit" className="rounded-full bg-slate-950 px-5 py-3 font-semibold text-white dark:bg-white dark:text-slate-950">{editingId ? 'Update Post' : 'Save Post'}</button>{editingId ? <button type="button" onClick={() => { setEditingId(null); setForm({ title: '', slug: '', excerpt: '', content: '', featuredImage: '', category: 'General', status: 'draft' }); }} className="rounded-full border border-slate-300 px-5 py-3 font-semibold dark:border-slate-700">Cancel</button> : null}</div>
+            </form>
+
+            <div className="grid gap-4">
+                {posts.map((item) => (
+                    <article key={item.id} className="section-card flex flex-col gap-4 rounded-[1.25rem] p-5 sm:flex-row sm:items-center sm:justify-between">
+                        <div><p className="font-semibold text-slate-900 dark:text-white">{item.title}</p><p className="mt-1 text-xs text-slate-500">{item.status} • {item.category}</p></div>
+                        <div className="flex gap-2"><button type="button" onClick={() => editPost(item)} className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold dark:border-slate-700">Edit</button><button type="button" onClick={() => deletePost(item.id)} className="rounded-full border border-rose-300 px-4 py-2 text-sm font-semibold text-rose-600">Delete</button></div>
+                    </article>
+                ))}
+            </div>
+        </section>
     );
 }
 
