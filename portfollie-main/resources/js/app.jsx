@@ -116,15 +116,43 @@ const experience = [
     {
         role: 'Full Stack Web Developer',
         company: 'Wartiz Technology',
-        period: '2025 - Present',
+        period: 'Jan 2026 - May 2026',
         summary:
-            'Worked on full-stack real-world projects including membership systems, payment integration, and admin dashboards.',
+            'Worked as a full-stack developer on production-focused web applications, contributing to membership workflows, secure payment experiences, REST APIs, and responsive admin dashboards.',
         points: [
-            'Built and maintained full-stack web applications',
-            'Integrated Stripe & Razorpay payment gateways',
-            'Developed REST APIs and backend logic',
-            'Worked on database design and optimization',
-            'Collaborated with team for production-ready features',
+            'Built and maintained full-stack web application features',
+            'Integrated Stripe and Razorpay payment gateways',
+            'Developed secure REST APIs and backend business logic',
+            'Designed and optimized MySQL database structures',
+            'Collaborated with the team to deliver production-ready modules',
+        ],
+    },
+    {
+        role: 'Web Developer',
+        company: 'Bringle Tech',
+        period: 'Oct 2025 - Dec 2025',
+        summary:
+            'Developed responsive web solutions for real client requirements, with a focus on clean frontend implementation, backend integrations, website functionality, and maintainable code.',
+        points: [
+            'Created responsive and user-friendly web interfaces',
+            'Integrated frontend modules with backend APIs',
+            'Implemented forms, dynamic content, and validation',
+            'Fixed bugs and improved existing website functionality',
+            'Tested features across multiple screen sizes and browsers',
+        ],
+    },
+    {
+        role: 'Web Developer',
+        company: 'Techgeeta',
+        period: 'Mar 2025 - Aug 2025',
+        summary:
+            'Started hands-on professional development work by building and maintaining websites, converting UI designs into responsive pages, and gaining practical experience across frontend and backend technologies.',
+        points: [
+            'Converted design layouts into responsive web pages',
+            'Worked with HTML, CSS, JavaScript, PHP, and MySQL',
+            'Built forms and basic CRUD-based features',
+            'Improved website UI, responsiveness, and usability',
+            'Assisted in deployment and ongoing website maintenance',
         ],
     },
 ];
@@ -616,7 +644,7 @@ function Projects() {
 
 function Experience() {
     return (
-        <Section id="experience" eyebrow="Experience" title="One year of hands-on full-stack web development and project experience.">
+        <Section id="experience" eyebrow="Experience" title="Two years of hands-on full-stack web development and project experience.">
             <div className="grid gap-5">
                 {experience.map((item, index) => (
                     <motion.article
