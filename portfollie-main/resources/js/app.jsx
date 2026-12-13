@@ -247,6 +247,7 @@ function App() {
                 )}
             </main>
             <Footer year={yearLabel} />
+            <FloatingActionSidebar />
         </div>
     );
 }
@@ -1250,6 +1251,50 @@ function BlogAdmin() {
                 ))}
             </div>
         </section>
+    );
+}
+
+function FloatingActionSidebar() {
+    const [showLabel, setShowLabel] = useState(false);
+
+    return (
+        <aside
+            aria-label="Quick contact actions"
+            className="fixed right-3 top-1/2 z-40 flex -translate-y-1/2 flex-col items-end gap-3 sm:right-5"
+        >
+            <button
+                type="button"
+                onMouseEnter={() => setShowLabel(true)}
+                onMouseLeave={() => setShowLabel(false)}
+                onClick={() => {
+                    window.location.hash = 'contact';
+                }}
+                className="group flex items-center gap-2 rounded-full border border-white/20 bg-slate-950/95 p-1.5 pr-3 text-white shadow-[0_10px_35px_rgba(15,23,42,0.25)] backdrop-blur transition hover:-translate-x-1 hover:bg-brand-600 dark:border-slate-700 dark:bg-white dark:text-slate-950 dark:hover:bg-brand-200"
+                aria-label="Hire Me"
+            >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(135deg,#2563eb,#14b8a6)] text-sm font-bold text-white">
+                    HM
+                </span>
+                <span className={`hidden text-sm font-semibold sm:inline ${showLabel ? '' : ''}`}>
+                    Hire Me
+                </span>
+            </button>
+
+            <a
+                href="https://wa.me/919592667091?text=Hello%20Monu%2C%20I%20visited%20your%20portfolio%20and%20want%20to%20discuss%20a%20project."
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseEnter={() => setShowLabel(true)}
+                onMouseLeave={() => setShowLabel(false)}
+                className="group flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_35px_rgba(37,211,102,0.35)] transition hover:-translate-x-1 hover:scale-105 hover:bg-[#1fb85a] sm:h-16 sm:w-16"
+                aria-label="Chat on WhatsApp"
+            >
+                <svg viewBox="0 0 32 32" aria-hidden="true" className="h-7 w-7 fill-current sm:h-8 sm:w-8">
+                    <path d="M19.11 17.205c-.271-.136-1.597-.787-1.844-.878-.248-.09-.429-.136-.609.136-.18.271-.698.878-.856 1.058-.158.18-.316.203-.587.068-.271-.136-1.145-.422-2.181-1.345-.806-.719-1.351-1.608-1.509-1.879-.158-.271-.017-.418.119-.553.122-.121.271-.316.406-.474.136-.158.181-.271.271-.452.09-.181.045-.339-.023-.474-.068-.136-.609-1.468-.834-2.01-.219-.528-.443-.456-.609-.465l-.519-.009c-.181 0-.474.068-.722.339-.248.271-.947.926-.947 2.258 0 1.332.969 2.619 1.104 2.8.136.181 1.906 2.91 4.617 4.079.645.278 1.148.444 1.54.568.647.206 1.236.177 1.702.107.519-.077 1.597-.653 1.822-1.284.226-.632.226-1.174.158-1.287-.068-.113-.248-.181-.519-.316z" />
+                    <path d="M16.002 3C8.831 3 3 8.831 3 16.002c0 2.43.693 4.695 1.89 6.617L3.21 29l6.521-1.652A12.948 12.948 0 0016.002 29C23.173 29 29 23.173 29 16.002S23.173 3 16.002 3zm0 23.68a10.62 10.62 0 01-5.414-1.483l-.388-.231-3.871.981 1.033-3.774-.252-.388A10.65 10.65 0 015.32 16.002c0-5.885 4.797-10.682 10.682-10.682S26.68 10.117 26.68 16.002 21.887 26.68 16.002 26.68z" />
+                </svg>
+            </a>
+        </aside>
     );
 }
 
