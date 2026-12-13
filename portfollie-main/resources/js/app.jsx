@@ -691,18 +691,45 @@ function Contact() {
         setIsSubmitting(true);
         setSubmitStatus({ type: '', text: '' });
 
-        const subject = encodeURIComponent(`Portfolio inquiry from ${trimmedName}`);
-        const body = encodeURIComponent(
-            `Name: ${trimmedName}\nEmail: ${trimmedEmail}\nProject Type: ${trimmedProjectType || 'Not specified'}\n\nMessage:\n${trimmedMessage}`
-        );
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                },
+                body: JSON.stringify({
+                    name: trimmedName,
+                    email: trimmedEmail,
+                    projectType: trimmedProjectType || 'Not specified',
+                    message: trimmedMessage,
+                }),
+            });
 
-        setSubmitStatus({
-            type: 'success',
-            text: 'Your email app has been opened. Review the details and press Send.'
-        });
+            const result = await response.json().catch(() => null);
 
-        setIsSubmitting(false);
-        window.location.href = `mailto:monumlk01@gmail.com?subject=${subject}&body=${body}`;
+            if (!response.ok || result?.success !== true) {
+                throw new Error(result?.message || 'Email submission failed');
+            }
+
+            setSubmitStatus({
+                type: 'success',
+                text: 'Message sent successfully! I will reply soon.'
+            });
+
+            setName('');
+            setEmail('');
+            setProjectType('');
+            setMessage('');
+        } catch (error) {
+            console.error('Contact form submission failed:', error);
+            setSubmitStatus({
+                type: 'error',
+                text: 'Could not send the message. Please try again later.',
+            });
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
